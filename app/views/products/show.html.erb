@@ -1,0 +1,35 @@
+<div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+<div class="md:flex">
+<div class="md:shrink-0 md:w-1/2 bg-gray-100 flex items-center justify-center">
+<% if @product.image.attached? %>
+<%= image_tag @product.image, class: "h-full w-full object-cover" %>
+<% else %>
+<div class="h-96 w-full flex flex-col items-center justify-center text-gray-400">
+<i class="fa-solid fa-image text-6xl mb-4"></i>
+<span>No Image Available</span>
+</div>
+<% end %>
+</div>
+<div class="p-8 md:w-1/2 flex flex-col justify-center">
+<div class="uppercase tracking-wide text-sm text-indigo-500 font-semibold">In Stock: <%= @product.stock_quantity %></div>
+<h1 class="block mt-1 text-3xl leading-tight font-bold text-black"><%= @product.name %></h1>
+<p class="mt-4 text-gray-500 text-lg"><%= @product.description %></p>
+<div class="mt-6">
+<span class="text-3xl font-bold text-gray-900"><%= number_to_currency(@product.price) %></span>
+</div>
+<div class="mt-8 flex gap-4">
+<%= button_to add_item_cart_path(product_id: @product.id), class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform active:scale-95 transition flex items-center gap-2" do %>
+<i class="fa-solid fa-cart-plus"></i> Add to Cart
+<% end %>
+<%= link_to authenticated_root_path, class: "bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-lg transition flex items-center gap-2" do %>
+
+           Back to Shop
+<% end %>
+</div>
+<div class="mt-8 pt-6 border-t border-gray-100 flex gap-4 text-sm text-gray-400">
+<%= link_to "Edit Product", edit_product_path(@product), class: "hover:text-indigo-600" %>
+</div>
+</div>
+</div>
+</div>
+ 

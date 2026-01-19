@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShopApp</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<%= csrf_meta_tags %>
+<%= csp_meta_tag %>
+<%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+<%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+<%= javascript_importmap_tags %>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+<nav class="bg-indigo-600 shadow-lg sticky top-0 z-50">
+<div class="container mx-auto px-4">
+<div class="flex justify-between items-center py-4">
+<%= link_to authenticated_root_path, class: "text-white text-2xl font-bold flex items-center gap-2 hover:text-indigo-100 transition" do %>
+<i class="fa-solid fa-store"></i> ShopApp
+<% end %>
+<div class="flex items-center space-x-6">
+<% if user_signed_in? %>
+<%= link_to authenticated_root_path, class: "text-white hover:text-indigo-200 transition font-medium" do %>
+<i class="fa-solid fa-box-open"></i> Products
+<% end %>
+<%= link_to cart_path, class: "text-white hover:text-indigo-200 transition font-medium flex items-center gap-1" do %>
+<i class="fa-solid fa-cart-shopping"></i> 
+
+                Cart 
+<span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+<%= current_user.cart&.cart_items&.sum(:quantity) || 0 %>
+</span>
+<% end %>
+<%= link_to orders_path, class: "text-white hover:text-indigo-200 transition font-medium" do %>
+<i class="fa-solid fa-receipt"></i> Orders
+<% end %>
+<%= button_to destroy_user_session_path, method: :delete, class: "bg-indigo-700 hover:bg-indigo-800 text-white px-4 py-2 rounded-lg transition shadow-sm border border-indigo-500" do %>
+<i class="fa-solid fa-sign-out-alt"></i> Logout
+<% end %>
+<% else %>
+<%= link_to "Login", new_user_session_path, class: "text-white hover:text-indigo-200 font-medium" %>
+<%= link_to "Sign Up", new_user_registration_path, class: "bg-white text-indigo-600 px-4 py-2 rounded-lg font-bold hover:bg-gray-100 transition" %>
+<% end %>
+</div>
+</div>
+</div>
+</nav>
+<main class="container mx-auto px-4 py-8 min-h-screen">
+<% if notice %>
+<div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded shadow-sm" role="alert">
+<p><%= notice %></p>
+</div>
+<% end %>
+<% if alert %>
+<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded shadow-sm" role="alert">
+<p><%= alert %></p>
+</div>
+<% end %>
+<%= yield %>
+</main>
+<footer class="bg-gray-800 text-gray-400 py-8 mt-12">
+<div class="container mx-auto text-center">
+<p>&copy; <%= Time.now.year %> ShopApp. Built with Ruby on Rails 8.</p>
+</div>
+</footer>
+</body>
+</html>
+ 

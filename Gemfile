@@ -96,7 +96,7 @@ group :development, :test do
 
   gem "factory_bot_rails"
 
-  gem "faker", "~> 3.5"
+  gem "faker", "~> 3.6"
 
   gem "shoulda-matchers"
 

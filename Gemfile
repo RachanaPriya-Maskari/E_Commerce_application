@@ -70,7 +70,7 @@ gem "image_processing", "~> 1.2"
 
 # Authentication
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 group :development, :test do
 
